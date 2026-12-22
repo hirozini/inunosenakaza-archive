@@ -250,6 +250,7 @@ scoolPhotos(sound,id=>{
 if (document.getElementById('photo-list') && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
  document.getElementById('photo-list').addEventListener('click',e=>{
   if(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)return;
-  e.preventDefault();document.getElementById('photo497').click();
+  const first=document.querySelector('a[data-photo-cue]');
+  if(first){e.preventDefault();first.click();}
  });
 }
